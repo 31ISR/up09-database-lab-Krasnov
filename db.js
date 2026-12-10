@@ -16,18 +16,22 @@ db.exec(`
     
     CREATE TABLE IF NOT EXISTS Locations (
         id          INTEGER     PRIMARY KEY AUTOINCREMENT,
-        trader_id   INTEGER     NOT NULL    REFERENCES Traders(id) ON DELETE RESTRICT,
+        trader_id   INTEGER     NOT NULL,
         title       TEXT        NOT NULL,
         done        INTEGER     NOT NULL    DEFAULT 0   CHECK(done IN (0, 1)),
-        created_at  TEXT        NOT NULL    DEFAULT(datetime('now'))
+        created_at  TEXT        NOT NULL    DEFAULT(datetime('now')),
+
+        FOREIGN KEY (trader_id) REFERENCES Traders(id) ON DELETE CASCADE
     );
     
     CREATE TABLE IF NOT EXISTS StockLists (
         id          INTEGER     PRIMARY KEY AUTOINCREMENT,
-        trader_id   INTEGER     NOT NULL    REFERENCES Traders(id),
+        trader_id   INTEGER     NOT NULL,
         title       TEXT        NOT NULL,
         rating      INTEGER     NOT NULL    CHECK (rating BETWEEN 1 AND 5),
-        created_at  TEXT        NOT NULL    DEFAULT(datetime('now'))
+        created_at  TEXT        NOT NULL    DEFAULT(datetime('now')),
+
+        FOREIGN KEY (trader_id) REFERENCES Traders(id) ON DELETE CASCADE
     );
 `)
 
