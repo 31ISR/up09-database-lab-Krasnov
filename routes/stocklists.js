@@ -8,49 +8,30 @@ router.get('/', (req, res) => {
 })
 
 router.post('/', (req, res) => {
-    const rawTitle = req.body?.title
 
-    if (typeof rawTitle !== 'string') {
+    const traderId = req.body?.trader_id
+    const title = req.body?.title.trim()
+    const rating = req.body?.rating
+
+    if (traderId <= 0) {
+        return res
+            .status(400)
+            .json({ error: 'Параметр trader_id должен быть положительным целым числом' })
+    }
+
+    if (typeof req.body?.title !== 'string') {
         return res
             .status(400)
             .json({ error: 'Поле title обязательно и должно быть строкой' })
-    }
-
-    const title = rawTitle.trim()
-
-    if (title.length === 0) {
+    } else if (title.length === 0) {
         return res
             .status(400)
             .json({ error: 'Поле title не может быть пустым' })
-    }
-
-    if (title.length > 200) {
+    } else if (title.length > 200) {
         return res
             .status(400)
             .json({ error: 'Поле title не должно быть длиннее 200 символов' })
     }
-
-})
-router.post('/', (req, res) => {
-    const id = Number(req.params.id)
-
-    if (!Number.isInteger(id) || id <= 0) {
-        return res
-            .status(400)
-            .json({ error: 'Параметр id должен быть положительным целым числом' })
-    }
-
-})
-router.post('/', (req, res) => {
-    if (typeof req.body?.done !== 'boolean') {
-        return res
-            .status(400)
-            .json({ error: 'Поле done должно быть boolean (true или false)' })
-    }
-
-})
-router.post('/', (req, res) => {
-    const rating = req.body?.rating
 
     if (
         typeof rating !== 'number' ||

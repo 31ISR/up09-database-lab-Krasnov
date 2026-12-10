@@ -23,9 +23,9 @@ app.get("/api", (req, res) => {
     res.json({ message: "Service is healthy" })
 })
 
-app.use("/api/traders", tradersRouter)
-app.use("/api/locations", locationsRouter)
-app.use("/api/stocklists", stocklistsRouter)
+app.use('/api/traders', tradersRouter)
+app.use('/api/locations', locationsRouter)
+app.use('/api/stocklists', stocklistsRouter)
 
 app.use((req, res) => {
     res.status(404).json({ error: `Маршрут ${req.originalUrl} не найден` })
