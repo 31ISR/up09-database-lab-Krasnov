@@ -41,7 +41,7 @@ router.post('/', (req, res) => {
             .json({ error: 'Поле title не должно быть длиннее 200 символов' })
     }
 
-    const { lastInsertRowid } = updateTraders.run(title)
+    const { lastInsertRowid } = insertTraders.run(title)
 
     res.status(201).json(selectById.get(lastInsertRowid))
 })
